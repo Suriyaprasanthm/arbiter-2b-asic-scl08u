@@ -1,0 +1,68 @@
+Startpoint: req[1] (input port clocked by VCLK)
+Endpoint: grant[0] (output port clocked by VCLK)
+Path Group: VCLK
+Path Type: min
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock VCLK (rise edge)
+   0.00    0.00   clock network delay (ideal)
+   0.00    0.00 v input external delay
+   0.00    0.00 v req[1] (in)
+   0.88    0.88 v _1_/OUT1 (AND200)
+   0.45    1.33 ^ u_lane_a/_1_/OUT1 (INVR00)
+   0.51    1.84 v u_lane_a/_2_/OUT1 (NOR200)
+   0.39    2.22 ^ u_voter1/_3_/OUT1 (ORND00)
+   0.60    2.83 v u_voter1/_4_/OUT1 (NND200)
+   0.73    3.55 ^ u_mutex/_2_/OUT1 (NOR200)
+   1.14    4.69 ^ _2_/OUT1 (AND200)
+   0.00    4.69 ^ grant[0] (out)
+           4.69   data arrival time
+
+   0.00    0.00   clock VCLK (rise edge)
+   0.00    0.00   clock network delay (ideal)
+   0.00    0.00   clock reconvergence pessimism
+   0.00    0.00   output external delay
+           0.00   data required time
+---------------------------------------------------------
+           0.00   data required time
+          -4.69   data arrival time
+---------------------------------------------------------
+           4.69   slack (MET)
+
+
+Startpoint: req[0] (input port clocked by VCLK)
+Endpoint: grant[0] (output port clocked by VCLK)
+Path Group: VCLK
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock VCLK (rise edge)
+   0.00    0.00   clock network delay (ideal)
+   0.00    0.00 v input external delay
+   0.00    0.00 v req[0] (in)
+  20.21   20.21 v u_in_dly0/OUT1 (DELY00)
+   1.58   21.79 v _0_/OUT1 (AND200)
+   1.07   22.86 v u_lane_b/_3_/OUT1 (BUFF00)
+   0.62   23.48 ^ u_voter0/_3_/OUT1 (ORND00)
+   0.41   23.89 v u_voter0/_4_/OUT1 (NND200)
+   0.54   24.43 ^ u_mutex/_1_/OUT1 (INVR00)
+   0.84   25.26 v u_mutex/_2_/OUT1 (NOR200)
+  20.43   45.70 v u_out_dly0/OUT1 (DELY00)
+   1.09   46.79 v _2_/OUT1 (AND200)
+   0.00   46.79 v grant[0] (out)
+          46.79   data arrival time
+
+ 100.00  100.00   clock VCLK (rise edge)
+   0.00  100.00   clock network delay (ideal)
+   0.00  100.00   clock reconvergence pessimism
+   0.00  100.00   output external delay
+         100.00   data required time
+---------------------------------------------------------
+         100.00   data required time
+         -46.79   data arrival time
+---------------------------------------------------------
+          53.21   slack (MET)
+
+

@@ -1,0 +1,48 @@
+VCD info: dumpfile tb_arbiter_2b.vcd opened for output.
+--- 1. Exhaustive Truth Table (4 vectors) ---
+PASS: req=00 -> grant=00 (expected 00) at t=120000
+PASS: req=01 -> grant=01 (expected 01) at t=180000
+PASS: req=10 -> grant=10 (expected 10) at t=240000
+PASS: req=11 -> grant=01 (expected 01) at t=300000
+--- 2. Exhaustive All State-to-State Transitions (16 transitions) ---
+PASS: req=00 -> grant=00 (expected 00) at t=360000
+PASS: req=00 -> grant=00 (expected 00) at t=420000
+PASS: req=00 -> grant=00 (expected 00) at t=480000
+PASS: req=01 -> grant=01 (expected 01) at t=540000
+PASS: req=00 -> grant=00 (expected 00) at t=600000
+PASS: req=10 -> grant=10 (expected 10) at t=660000
+PASS: req=00 -> grant=00 (expected 00) at t=720000
+PASS: req=11 -> grant=01 (expected 01) at t=780000
+PASS: req=01 -> grant=01 (expected 01) at t=840000
+PASS: req=00 -> grant=00 (expected 00) at t=900000
+PASS: req=01 -> grant=01 (expected 01) at t=960000
+PASS: req=01 -> grant=01 (expected 01) at t=1020000
+PASS: req=01 -> grant=01 (expected 01) at t=1080000
+PASS: req=10 -> grant=10 (expected 10) at t=1140000
+PASS: req=01 -> grant=01 (expected 01) at t=1200000
+PASS: req=11 -> grant=01 (expected 01) at t=1260000
+PASS: req=10 -> grant=10 (expected 10) at t=1320000
+PASS: req=00 -> grant=00 (expected 00) at t=1380000
+PASS: req=10 -> grant=10 (expected 10) at t=1440000
+PASS: req=01 -> grant=01 (expected 01) at t=1500000
+PASS: req=10 -> grant=10 (expected 10) at t=1560000
+PASS: req=10 -> grant=10 (expected 10) at t=1620000
+PASS: req=10 -> grant=10 (expected 10) at t=1680000
+PASS: req=11 -> grant=01 (expected 01) at t=1740000
+PASS: req=11 -> grant=01 (expected 01) at t=1800000
+PASS: req=00 -> grant=00 (expected 00) at t=1860000
+PASS: req=11 -> grant=01 (expected 01) at t=1920000
+PASS: req=01 -> grant=01 (expected 01) at t=1980000
+PASS: req=11 -> grant=01 (expected 01) at t=2040000
+PASS: req=10 -> grant=10 (expected 10) at t=2100000
+PASS: req=11 -> grant=01 (expected 01) at t=2160000
+PASS: req=11 -> grant=01 (expected 01) at t=2220000
+--- 3. Post-Layout SDF EMI Glitch-Suppression Test (10 ns pulse < ~20 ns DELY00) ---
+PASS (GLITCH FILTER req[0]): 10 ns EMI spike rejected -> grant=00
+PASS (GLITCH FILTER req[1]): 10 ns EMI spike rejected -> grant=00
+--- 4. Post-Layout SDF Break-Before-Make (BBM) Dead-Time Test (10 -> 11) ---
+PASS (BBM DEAD-TIME): non-overlapping grant=00 dead-time verified at +35 ns
+PASS (BBM SETTLE): clean handover to grant=01 after dead-time
+============================================
+SUMMARY: 40/40 checks passed (0 errors, 0 mutex glitches)
+============================================

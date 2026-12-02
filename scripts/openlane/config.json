@@ -1,0 +1,11 @@
+{
+    "DESIGN_NAME": "arbiter_2b",
+    "DESIGN_TOP_CELL_NAME": "arbiter_2b",
+    "DIE_AREA": "312 312 686.4 686.4",
+    "CORE_AREA": "370.5 370.5 627.9 627.9",
+    "CLOCK_PERIOD": 100,
+    "PL_TARGET_DENSITY": 0.72,
+    "FP_PIN_ORDER_CFG": "dir::pin_order.cfg",
+    "FP_PDN_SKIPTRIM": true,
+    "RUN_CTS": false
+}

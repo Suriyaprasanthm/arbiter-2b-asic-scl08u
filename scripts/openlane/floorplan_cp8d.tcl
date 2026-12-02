@@ -1,0 +1,33 @@
+read_liberty $::env(PDK_ROOT)/$::env(PDK)/libs.ref/digital_cp8d/lib/cp8d_core_typ.lib
+
+read_lef $::env(PDK_ROOT)/$::env(PDK)/libs.tech/openlane/digital_cp8d/lef/tech_cp8d.lef
+read_lef $::env(PDK_ROOT)/$::env(PDK)/libs.ref/digital_cp8d/lef/core_cp8d.lef
+read_lef $::env(PDK_ROOT)/$::env(PDK)/libs.ref/digital_cp8d/lef/pads_cp8d.lef
+read_lef $::env(PDK_ROOT)/$::env(PDK)/libs.ref/digital_cp8d/lef/corner_cp8d.lef
+
+read_verilog $::env(DESIGN_DIR)/4A_synthesis_netlist/$::env(DESIGN_NAME)_sys.v
+link_design $::env(DESIGN_TOP_CELL_NAME)
+
+initialize_floorplan -site $::env(PLACE_SITE) -die_area "$::env(DIE_AREA)" -core_area "$::env(CORE_AREA)"
+
+# Remove alternating rows to prevent N-well/row overlap in CP8D
+set block [[ord::get_db_block] getRows]
+set count 0
+foreach row $block {
+    if { [expr $count % 2] != 0 } {
+        odb::dbRow_destroy $row
+    }
+    incr count
+}
+puts "Custom Row Modification: Removed alternating rows to prevent overlaps."
+
+# Pin placement aligned with frame1mmx1mm PAD1(grant[0]) BL, PAD2(req[0]) BR, PAD4(req[1]) TL, PAD3(grant[1]) TR
+make_tracks metal1 -x_offset 0 -x_pitch 3.7 -y_offset 0 -y_pitch 3.7
+make_tracks metal2 -x_offset 1.95 -x_pitch 3.9 -y_offset 0 -y_pitch 3.9
+set_io_pin_constraint -pin_names {grant[0] req[0]} -region bottom:* -group -order
+set_io_pin_constraint -pin_names {req[1] grant[1]} -region top:* -group -order
+place_pins -hor_layers {metal1} -ver_layers {metal2} -min_distance 200
+
+set output_def "$::env(DESIGN_DIR)/runs/RUN/results/floorplan/$::env(DESIGN_NAME).def"
+write_def $output_def
+puts "Success: Floorplan saved to results folder."

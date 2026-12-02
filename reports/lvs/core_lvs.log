@@ -1,0 +1,9 @@
+2026-12-02 14:24:43 +0530: Starting running SCL C1D Klayout LVS runset on arbiter_2b.gds with top cell arbiter_2b
+2026-12-02 14:24:43 +0530: deep mode is enabled.
+2026-12-02 14:24:43 +0530: Netlist file: arbiter_2b.cdl
+2026-12-02 14:24:43 +0530: Extracted netlist file: arbiter_2b_extracted.cir
+2026-12-02 14:24:43 +0530: Final report: arbiter_2b.lvsdb
+2026-12-02 14:24:43 +0530: LVS Total Run time 0.258648 seconds
+2026-12-02 14:24:43 +0530: ==========================================
+2026-12-02 14:24:43 +0530: INFO : Congratulations! Netlists match.
+2026-12-02 14:24:43 +0530: ==========================================

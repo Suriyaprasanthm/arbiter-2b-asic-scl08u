@@ -1,0 +1,30 @@
+name: RTL Simulation & GDSII Integrity Check
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Icarus Verilog
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y iverilog
+
+      - name: Compile and Run Exhaustive 36-Check RTL Regression
+        run: |
+          mkdir -p /tmp/sim_out
+          iverilog -g2001 -Wall -o /tmp/sim_out/arbiter_sim.vvp rtl/arbiter_2b.v tb/cp8d_dly_stub.v tb/tb_arbiter_2b.v
+          cd /tmp/sim_out && vvp arbiter_sim.vvp | tee sim.log
+          grep -q "36/36 checks passed (0 errors, 0 mutex glitches)" /tmp/sim_out/sim.log
+
+      - name: Verify Signoff GDSII MD5 Integrity
+        run: |
+          cd layout && md5sum -c OS0330_arbiter_2b_02122026_v0_md5.txt
